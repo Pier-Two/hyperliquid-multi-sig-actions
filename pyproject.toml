@@ -1,0 +1,28 @@
+[tool.poetry]
+name = "hyperliquid-multi-sig-actions"
+version = "0.1.0"
+description = "Hyperliquid Multi-Sig Actions"
+authors = [
+    "Dave <dave@piertwo.com>"
+]
+license = "LICENSE"
+readme = "README.md"
+packages = [
+    {include = "validator_actions_multi_sig", from = "src"}
+]
+
+
+[tool.poetry.dependencies]
+python = "^3.12"
+eth-account = ">=0.10.0,<0.14.0"
+hyperliquid-python-sdk = { git = "https://github.com/hyperliquid-dex/hyperliquid-python-sdk.git" }
+
+[tool.poetry.scripts]
+script-a = "validator_actions_multi_sig.action_lead:main"
+script-b = "validator_actions_multi_sig.action_member:main"
+script-x = "module2.script_x:main"
+script-y = "module2.script_y:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
